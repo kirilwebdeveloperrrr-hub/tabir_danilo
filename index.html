@@ -1,0 +1,1053 @@
+<!DOCTYPE html>
+<html lang="uk" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Карпати — Класно</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet" />
+  <style>
+    /* Плавні анімації появи та атмосфери */
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(22px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes slowDrift {
+      0%, 100% {
+        transform: translate3d(0, 0, 0) scale(1.04);
+      }
+      50% {
+        transform: translate3d(-1.5%, 1%, 0) scale(1.08);
+      }
+    }
+
+    .animate-fade-up {
+      animation: fadeUp 0.85s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .hero-drift {
+      animation: slowDrift 22s ease-in-out infinite;
+    }
+
+    /* Приховування скролбару для фільтрів на мобільних */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Скляний ефект для чіткості тексту */
+    .glass-pill {
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+  </style>
+
+  <style id="local-styles">
+    /* Самодостатня стилізація — сторінка не залежить від Tailwind CDN */
+    :root {
+      color-scheme: light;
+      --bg: #fafaf9; --surface: #fff; --surface-soft: #f5f5f4;
+      --text: #1c1917; --muted: #57534e; --line: #e7e5e4;
+      --green: #047857; --green-hover: #059669; --green-soft: #d1fae5;
+      --shadow: 0 12px 35px rgba(28,25,23,.08);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+    body {
+      margin: 0; min-width: 320px; background: var(--bg); color: var(--text);
+      font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.6; transition: background .3s, color .3s;
+    }
+    body.dark, html.dark body {
+      color-scheme: dark; --bg:#0c0a09; --surface:#1c1917; --surface-soft:#292524;
+      --text:#f5f5f4; --muted:#a8a29e; --line:#44403c; --green:#34d399;
+      --green-hover:#6ee7b7; --green-soft:#064e3b; --shadow:0 14px 40px rgba(0,0,0,.28);
+    }
+    button, a { font: inherit; }
+    button { border: 0; }
+    a { color: inherit; text-decoration: none; }
+    button:focus-visible, a:focus-visible { outline: 3px solid #34d399; outline-offset: 3px; }
+    .font-serif, h1, h2, h3 { font-family: "Playfair Display", Georgia, serif; }
+    .glass-pill { backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
+    .animate-fade-up { animation: fadeUp .85s cubic-bezier(.22,1,.36,1) both; }
+    .hero-drift { animation: slowDrift 22s ease-in-out infinite; }
+    @keyframes fadeUp { from {opacity:0;transform:translateY(22px)} to {opacity:1;transform:translateY(0)} }
+    @keyframes slowDrift { 0%,100%{transform:translate3d(0,0,0) scale(1.04)} 50%{transform:translate3d(-1.5%,1%,0) scale(1.08)} }
+    .no-scrollbar { scrollbar-width:none; -ms-overflow-style:none; }
+    .no-scrollbar::-webkit-scrollbar { display:none; }
+    .hidden { display:none !important; }
+
+    /* Верхня навігація */
+    #mainHeader { position:fixed; z-index:40; inset:0 0 auto; }
+    #mainHeader > div { max-width:1280px; margin:auto; padding:16px 24px 0; }
+    #mainHeader nav {
+      display:flex; align-items:center; justify-content:space-between; gap:18px;
+      padding:12px 20px; border-radius:18px; color:#fff;
+      background:rgba(12,10,9,.76); border:1px solid rgba(255,255,255,.16);
+      box-shadow:0 8px 28px rgba(0,0,0,.18);
+    }
+    #mainHeader nav > a { display:inline-flex; align-items:center; gap:10px; font-weight:700; }
+    #mainHeader nav > a span:first-child { display:inline-flex; width:34px; height:34px; align-items:center; justify-content:center; border-radius:11px; background:#059669; }
+    #mainHeader nav > div:nth-child(2) { display:flex; gap:28px; color:#e7e5e4; font-size:14px; }
+    #mainHeader nav a:hover { color:#a7f3d0; }
+    #themeToggle { display:inline-flex; align-items:center; gap:8px; padding:9px 14px; border-radius:12px; color:#fff; background:rgba(255,255,255,.1); border:1px solid rgba(255,255,255,.18); cursor:pointer; }
+    #themeToggle:hover { background:rgba(255,255,255,.2); }
+
+    /* Головний банер */
+    #top { position:relative; min-height:92vh; min-height:92svh; display:flex; align-items:center; justify-content:center; overflow:hidden; background:#0c0a09; }
+    #heroCanvas { position:absolute; inset:0; width:100%; height:100%; }
+    #top > div:nth-of-type(1), #top > div:nth-of-type(2) { position:absolute; inset:0; pointer-events:none; }
+    #top > div:nth-of-type(1) { background:linear-gradient(to bottom,rgba(12,10,9,.55),rgba(12,10,9,.2) 45%,rgba(12,10,9,.88)); }
+    #top > div:nth-of-type(2) { background:radial-gradient(circle at center,rgba(0,0,0,.12),rgba(0,0,0,.48)); }
+    #top > div:nth-of-type(3) { position:relative; z-index:2; width:min(100% - 32px,900px); margin:auto; padding:125px 0 90px; text-align:center; color:#fff; }
+    #top > div:nth-of-type(3) > p:first-child { display:inline-flex; padding:7px 16px; margin:0 0 22px; border-radius:999px; color:#a7f3d0; background:rgba(12,10,9,.55); border:1px solid rgba(255,255,255,.18); font-size:12px; letter-spacing:.14em; text-transform:uppercase; }
+    #top h1 { margin:0; font-size:clamp(64px,12vw,132px); line-height:1.04; letter-spacing:-.045em; text-shadow:0 12px 36px rgba(0,0,0,.65); }
+    #top > div:nth-of-type(3) > p:nth-of-type(2) { max-width:650px; margin:22px auto 0; color:#e7e5e4; font-size:clamp(15px,2vw,20px); font-weight:300; }
+    #top > div:nth-of-type(3) > div { display:flex; flex-wrap:wrap; justify-content:center; gap:14px; margin-top:32px; }
+    #top a[href="#gallery"], #openRandomBtn { display:inline-flex; align-items:center; justify-content:center; gap:10px; padding:13px 22px; border-radius:15px; color:#fff; cursor:pointer; transition:.2s; }
+    #top a[href="#gallery"] { background:#059669; box-shadow:0 12px 25px rgba(2,44,34,.35); font-weight:700; }
+    #top a[href="#gallery"]:hover { background:#10b981; transform:translateY(-2px); }
+    #openRandomBtn { background:rgba(255,255,255,.12); border:1px solid rgba(255,255,255,.22); }
+    #openRandomBtn:hover { background:rgba(255,255,255,.22); }
+    #top > a:last-child { position:absolute; bottom:22px; left:50%; z-index:3; transform:translateX(-50%); display:flex; flex-direction:column; align-items:center; gap:5px; color:rgba(255,255,255,.78); font-size:11px; letter-spacing:.2em; text-transform:uppercase; }
+
+    /* Галерея та фільтри */
+    #gallery { max-width:1280px; margin:auto; padding:88px 24px; }
+    #gallery > div:first-child { display:flex; align-items:flex-end; justify-content:space-between; gap:24px; margin-bottom:34px; }
+    #gallery > div:first-child > div:first-child > span { color:var(--green); font-size:12px; font-weight:800; letter-spacing:.17em; text-transform:uppercase; }
+    #gallery h2 { margin:8px 0 0; font-size:clamp(30px,4vw,48px); line-height:1.15; letter-spacing:-.025em; }
+    #gallery > div:first-child p { max-width:720px; margin:12px 0 0; color:var(--muted); font-size:15px; }
+    #visibleCount { color:var(--text); }
+    #gallery > div:first-child > div:last-child { flex-shrink:0; color:var(--muted); font-size:13px; }
+    #gallery > div:first-child > div:last-child > span:first-child { display:inline-block; width:8px; height:8px; margin-right:7px; border-radius:50%; background:#10b981; }
+    #gallery > div:nth-child(2) { margin-bottom:34px; }
+    #gallery > div:nth-child(2) > div { display:flex; align-items:center; justify-content:space-between; gap:16px; }
+    #locationFilters, #seasonFilters { display:flex; align-items:center; gap:8px; overflow-x:auto; padding:3px 1px 8px; }
+    #locationFilters button, #seasonFilters button { flex-shrink:0; border-radius:11px; padding:9px 15px; background:var(--surface-soft); color:var(--muted); border:1px solid var(--line); cursor:pointer; transition:.2s; font-size:13px; }
+    #locationFilters button:hover, #seasonFilters button:hover { border-color:#6ee7b7; color:var(--green); }
+    #locationFilters button.active { background:#047857; color:white; border-color:#047857; box-shadow:0 4px 12px rgba(4,120,87,.18); }
+    #seasonFilters button { padding:7px 12px; font-size:12px; }
+    #seasonFilters button.active { background:var(--text); color:var(--bg); border-color:var(--text); }
+
+    /* Картки, які створює JavaScript */
+    #galleryGrid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:28px; }
+    #galleryGrid article { min-width:0; display:flex; flex-direction:column; overflow:hidden; border:1px solid var(--line); border-radius:24px; background:var(--surface); box-shadow:var(--shadow); transition:transform .3s,box-shadow .3s; }
+    #galleryGrid article:hover { transform:translateY(-5px); box-shadow:0 20px 45px rgba(28,25,23,.14); }
+    #galleryGrid article > button { position:relative; display:block; width:100%; aspect-ratio:16/11; padding:0; overflow:hidden; background:#292524; cursor:pointer; }
+    #galleryGrid article canvas { display:block; width:100%; height:100%; object-fit:cover; transition:transform .5s; }
+    #galleryGrid article:hover canvas { transform:scale(1.05); }
+    #galleryGrid article button > span { position:absolute; z-index:2; border:1px solid rgba(255,255,255,.18); color:#fff; background:rgba(12,10,9,.68); backdrop-filter:blur(10px); }
+    #galleryGrid article button > span:first-of-type { top:14px; left:14px; padding:5px 11px; border-radius:999px; font-size:11px; }
+    #galleryGrid article button > span:last-of-type { right:14px; bottom:14px; padding:6px 11px; border-radius:10px; font-size:11px; opacity:0; transition:opacity .2s; }
+    #galleryGrid article:hover button > span:last-of-type { opacity:1; }
+    #galleryGrid article > div { display:flex; flex:1; flex-direction:column; justify-content:space-between; padding:20px; }
+    #galleryGrid article h3 { margin:0; font-size:21px; line-height:1.3; color:var(--text); }
+    #galleryGrid article:hover h3 { color:var(--green); }
+    #galleryGrid article p { margin:9px 0 0; color:var(--muted); font-size:14px; line-height:1.7; }
+    #emptyState { padding:60px 20px; text-align:center; border:1px dashed var(--line); border-radius:24px; background:var(--surface); }
+    #emptyState p { color:var(--muted); }
+    #resetFiltersBtn { margin-top:12px; padding:10px 18px; border-radius:11px; color:#fff; background:#047857; cursor:pointer; }
+
+    /* Інформаційний блок і футер */
+    #about { display:flex; align-items:center; justify-content:space-between; gap:28px; margin-top:64px; padding:30px; border:1px solid var(--line); border-radius:24px; background:var(--surface-soft); }
+    #about h3 { margin:0; font-size:24px; }
+    #about p { margin:8px 0 0; color:var(--muted); font-size:14px; line-height:1.8; }
+    #about code { padding:2px 6px; border-radius:5px; background:var(--line); color:var(--green); font-size:12px; }
+    #about > span { flex-shrink:0; padding:9px 13px; border:1px solid rgba(4,120,87,.25); border-radius:12px; color:var(--green); background:rgba(16,185,129,.08); font-size:11px; font-weight:800; letter-spacing:.1em; text-transform:uppercase; }
+    footer { border-top:1px solid var(--line); padding:30px 24px; color:var(--muted); font-size:13px; }
+    footer > div { max-width:1280px; margin:auto; display:flex; align-items:center; justify-content:space-between; gap:16px; }
+    footer a:hover { color:var(--green); }
+
+    /* Повноекранний перегляд */
+    #lightbox { position:fixed; z-index:100; inset:0; display:none; align-items:center; justify-content:center; padding:20px; background:rgba(12,10,9,.92); }
+    #lightbox.flex { display:flex; }
+    #lightbox > div { width:100%; max-width:1050px; overflow:hidden; border:1px solid rgba(255,255,255,.16); border-radius:24px; background:#1c1917; box-shadow:0 25px 80px rgba(0,0,0,.55); }
+    #lightbox > div > div:first-child { display:flex; align-items:center; justify-content:space-between; gap:18px; padding:14px 20px; color:#fff; border-bottom:1px solid rgba(255,255,255,.1); }
+    #lightboxTitle { margin:0; font-size:21px; }
+    #lightboxMeta { margin:2px 0 0; color:#a8a29e; font-size:12px; }
+    #closeLightbox { width:40px; height:40px; flex-shrink:0; border-radius:11px; color:#fff; background:rgba(255,255,255,.1); cursor:pointer; }
+    #closeLightbox:hover { background:rgba(255,255,255,.22); }
+    #lightbox > div > div:nth-child(2) { position:relative; display:flex; justify-content:center; align-items:center; background:#0c0a09; }
+    #lightboxCanvas { display:block; width:100%; max-height:68svh; object-fit:contain; }
+    #prevSlide, #nextSlide { position:absolute; top:50%; transform:translateY(-50%); display:grid; place-items:center; width:44px; height:44px; border:1px solid rgba(255,255,255,.2); border-radius:50%; color:#fff; background:rgba(12,10,9,.72); font-size:25px; cursor:pointer; }
+    #prevSlide { left:16px; } #nextSlide { right:16px; }
+    #prevSlide:hover, #nextSlide:hover { background:#047857; }
+    #lightbox > div > div:last-child { display:flex; align-items:center; justify-content:space-between; gap:15px; padding:15px 20px; color:#e7e5e4; background:#1c1917; }
+    #lightboxDesc { margin:0; font-size:13px; color:#d6d3d1; }
+    #lightboxCounter { flex-shrink:0; color:#a8a29e; font:12px ui-monospace,monospace; }
+
+    @media (max-width: 900px) {
+      #galleryGrid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:20px; }
+      #gallery > div:nth-child(2) > div { align-items:flex-start; flex-direction:column; }
+      #locationFilters, #seasonFilters { max-width:100%; }
+    }
+    @media (max-width: 640px) {
+      #mainHeader > div { padding:10px 12px 0; }
+      #mainHeader nav { padding:9px 12px; border-radius:15px; }
+      #mainHeader nav > div:nth-child(2) { display:none; }
+      #themeToggle { padding:8px 10px; }
+      #top { min-height:88svh; }
+      #top > div:nth-of-type(3) { padding:115px 0 85px; }
+      #top h1 { font-size:clamp(58px,18vw,88px); }
+      #top > div:nth-of-type(3) > p:nth-of-type(2) { font-size:15px; }
+      #top > div:nth-of-type(3) > div { gap:9px; }
+      #top a[href="#gallery"], #openRandomBtn { padding:11px 14px; font-size:13px; }
+      #gallery { padding:58px 16px; }
+      #gallery > div:first-child { align-items:flex-start; flex-direction:column; gap:12px; }
+      #gallery h2 { font-size:32px; }
+      #galleryGrid { grid-template-columns:1fr; gap:18px; }
+      #about { align-items:flex-start; flex-direction:column; padding:22px; }
+      footer > div { align-items:flex-start; flex-direction:column; }
+      #lightbox { padding:8px; }
+      #lightbox > div { border-radius:17px; }
+      #lightbox > div > div:first-child, #lightbox > div > div:last-child { padding:12px; }
+      #lightboxCanvas { max-height:62svh; }
+      #prevSlide, #nextSlide { width:38px; height:38px; }
+      #prevSlide { left:8px; } #nextSlide { right:8px; }
+      #lightbox > div > div:last-child { align-items:flex-start; flex-direction:column; gap:6px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior:auto !important; animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; }
+    }
+  </style>
+
+</head>
+<body class="bg-stone-50 text-stone-900 dark:bg-stone-950 dark:text-stone-100 transition-colors duration-500 antialiased selection:bg-emerald-700 selection:text-white">
+
+  <!-- Навігаційна панель -->
+  <header class="fixed top-0 inset-x-0 z-40 transition-all duration-300" id="mainHeader">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4">
+      <nav class="flex items-center justify-between rounded-2xl px-4 sm:px-6 py-3 bg-stone-950/55 dark:bg-stone-900/65 text-white border border-white/15 glass-pill shadow-lg">
+        <a href="#top" class="flex items-center gap-2.5 font-semibold tracking-tight text-sm sm:text-base">
+          <span class="inline-flex h-8 w-8 items-center justify-center rounded-xl bg-emerald-600/90 text-white shadow-inner" aria-hidden="true">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 19l6.5-10 4.5 6.5L17 11l4 8H3z" />
+            </svg>
+          </span>
+          <span>Карпати</span>
+        </a>
+
+        <div class="hidden md:flex items-center gap-7 text-sm text-stone-200">
+          <a href="#gallery" class="hover:text-white transition-colors">Галерея</a>
+          <a href="#about" class="hover:text-white transition-colors">Про арт</a>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <button
+            id="themeToggle"
+            type="button"
+            aria-label="Перемкнути світлу або темну тему"
+            class="inline-flex items-center gap-2 rounded-xl px-3.5 py-2 text-xs sm:text-sm font-medium bg-white/10 hover:bg-white/20 text-white border border-white/15 transition-all cursor-pointer"
+          >
+            <span id="themeIcon" aria-hidden="true">☀️</span>
+            <span id="themeLabel" class="hidden sm:inline">Світла</span>
+          </button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Геройський банер -->
+  <section id="top" class="relative min-h-[92svh] flex items-center justify-center overflow-hidden bg-stone-950">
+    <!-- Процедурний геройський пейзаж Карпат -->
+    <canvas id="heroCanvas" class="absolute inset-0 w-full h-full hero-drift" aria-hidden="true"></canvas>
+
+    <!-- Атмосферні градієнти для читабельності -->
+    <div class="absolute inset-0 bg-gradient-to-b from-stone-950/55 via-stone-950/25 to-stone-950/85 pointer-events-none"></div>
+    <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(0,0,0,0.22)_0%,rgba(0,0,0,0.62)_100%)] pointer-events-none"></div>
+
+    <!-- Центральний контент банера -->
+    <div class="relative z-10 max-w-4xl mx-auto px-6 text-center animate-fade-up">
+      <p class="inline-flex items-center gap-2 rounded-full px-4 py-1.5 mb-6 text-xs sm:text-sm font-medium tracking-widest uppercase text-emerald-200 bg-stone-950/50 border border-white/15 glass-pill">
+        Українські Карпати · Пейзажна галерея
+      </p>
+
+      <h1 class="font-serif font-bold tracking-tight text-white drop-shadow-[0_12px_36px_rgba(0,0,0,0.65)] text-6xl sm:text-8xl md:text-9xl leading-none select-none">
+        Класно
+      </h1>
+
+      <p class="mt-6 max-w-xl mx-auto text-base sm:text-lg md:text-xl text-stone-200/95 font-light leading-relaxed">
+        Ранковий туман над смереками, тиша високогір’я та тепло дерев’яних колиб — у процедурній фотографічній графіці.
+      </p>
+
+      <div class="mt-9 flex flex-wrap items-center justify-center gap-3.5">
+        <a
+          href="#gallery"
+          class="inline-flex items-center gap-2 rounded-2xl px-6 py-3.5 text-sm sm:text-base font-semibold bg-emerald-600 hover:bg-emerald-500 text-white shadow-xl shadow-emerald-950/40 transition-all"
+        >
+          <span>Дивитись галерею</span>
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+          </svg>
+        </a>
+        <button
+          id="openRandomBtn"
+          type="button"
+          class="inline-flex items-center gap-2 rounded-2xl px-5 py-3.5 text-sm sm:text-base font-medium bg-white/12 hover:bg-white/20 text-white border border-white/20 glass-pill transition-all cursor-pointer"
+        >
+          <span>Випадковий кадр</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Підказка прокрутки -->
+    <a
+      href="#gallery"
+      aria-label="Прокрутити до галереї"
+      class="absolute bottom-6 left-1/2 -translate-x-1/2 z-10 flex flex-col items-center gap-1.5 text-white/75 hover:text-white transition-colors"
+    >
+      <span class="text-[11px] uppercase tracking-[0.2em]">Гортайте</span>
+      <span class="h-8 w-px bg-gradient-to-b from-white/80 to-transparent"></span>
+    </a>
+  </section>
+
+  <!-- Галерея Карпат -->
+  <main id="gallery" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24">
+    <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+      <div>
+        <span class="text-xs sm:text-sm font-semibold uppercase tracking-[0.18em] text-emerald-700 dark:text-emerald-400">
+          Колекція краєвидів
+        </span>
+        <h2 class="mt-2 font-serif text-3xl sm:text-5xl font-bold tracking-tight text-stone-900 dark:text-white">
+          Фотографічний арт Карпат
+        </h2>
+        <p class="mt-3 max-w-2xl text-sm sm:text-base text-stone-600 dark:text-stone-400">
+          Натисніть на будь-яку картку, щоб відкрити повнорозмірний перегляд у лайтбоксі. Усі сцени згенеровані локально на Canvas без зовнішніх зображень.
+        </p>
+      </div>
+
+      <div class="flex items-center gap-2 text-xs sm:text-sm text-stone-500 dark:text-stone-400">
+        <span class="inline-block h-2 w-2 rounded-full bg-emerald-500"></span>
+        <span>Показано: <strong id="visibleCount" class="text-stone-900 dark:text-white">6</strong> із 6</span>
+      </div>
+    </div>
+
+    <!-- Фільтри за локаціями та сезонами -->
+    <div class="space-y-4 mb-10">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <!-- Локації -->
+        <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1" id="locationFilters" role="tablist" aria-label="Фільтр за локаціями">
+          <button data-location="all" class="filter-loc active shrink-0 rounded-xl px-4 py-2 text-sm font-medium bg-emerald-700 text-white shadow-sm transition-all cursor-pointer">
+            Усі локації
+          </button>
+          <button data-location="hoverla" class="filter-loc shrink-0 rounded-xl px-4 py-2 text-sm font-medium bg-stone-200/80 dark:bg-stone-800/90 text-stone-700 dark:text-stone-200 hover:bg-stone-300 dark:hover:bg-stone-700 transition-all cursor-pointer">
+            Говерла
+          </button>
+          <button data-location="synevyr" class="filter-loc shrink-0 rounded-xl px-4 py-2 text-sm font-medium bg-stone-200/80 dark:bg-stone-800/90 text-stone-700 dark:text-stone-200 hover:bg-stone-300 dark:hover:bg-stone-700 transition-all cursor-pointer">
+            Синевир
+          </button>
+          <button data-location="polonyna" class="filter-loc shrink-0 rounded-xl px-4 py-2 text-sm font-medium bg-stone-200/80 dark:bg-stone-800/90 text-stone-700 dark:text-stone-200 hover:bg-stone-300 dark:hover:bg-stone-700 transition-all cursor-pointer">
+            Полонини
+          </button>
+          <button data-location="forest" class="filter-loc shrink-0 rounded-xl px-4 py-2 text-sm font-medium bg-stone-200/80 dark:bg-stone-800/90 text-stone-700 dark:text-stone-200 hover:bg-stone-300 dark:hover:bg-stone-700 transition-all cursor-pointer">
+            Смерекові ліси
+          </button>
+          <button data-location="kolyba" class="filter-loc shrink-0 rounded-xl px-4 py-2 text-sm font-medium bg-stone-200/80 dark:bg-stone-800/90 text-stone-700 dark:text-stone-200 hover:bg-stone-300 dark:hover:bg-stone-700 transition-all cursor-pointer">
+            Колиби та ранок
+          </button>
+        </div>
+
+        <!-- Сезони -->
+        <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1" id="seasonFilters" role="tablist" aria-label="Фільтр за сезонами">
+          <button data-season="all" class="filter-season active shrink-0 rounded-lg px-3 py-1.5 text-xs font-semibold bg-stone-900 text-white dark:bg-stone-100 dark:text-stone-950 transition-all cursor-pointer">
+            Усі сезони
+          </button>
+          <button data-season="spring" class="filter-season shrink-0 rounded-lg px-3 py-1.5 text-xs font-medium bg-stone-200/70 dark:bg-stone-900 text-stone-700 dark:text-stone-300 hover:bg-stone-300/70 dark:hover:bg-stone-800 transition-all cursor-pointer">
+            Весна
+          </button>
+          <button data-season="summer" class="filter-season shrink-0 rounded-lg px-3 py-1.5 text-xs font-medium bg-stone-200/70 dark:bg-stone-900 text-stone-700 dark:text-stone-300 hover:bg-stone-300/70 dark:hover:bg-stone-800 transition-all cursor-pointer">
+            Літо
+          </button>
+          <button data-season="autumn" class="filter-season shrink-0 rounded-lg px-3 py-1.5 text-xs font-medium bg-stone-200/70 dark:bg-stone-900 text-stone-700 dark:text-stone-300 hover:bg-stone-300/70 dark:hover:bg-stone-800 transition-all cursor-pointer">
+            Осінь
+          </button>
+          <button data-season="winter" class="filter-season shrink-0 rounded-lg px-3 py-1.5 text-xs font-medium bg-stone-200/70 dark:bg-stone-900 text-stone-700 dark:text-stone-300 hover:bg-stone-300/70 dark:hover:bg-stone-800 transition-all cursor-pointer">
+            Зима
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Сітка галереї -->
+    <div id="galleryGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8"></div>
+
+    <!-- Порожній стан -->
+    <div id="emptyState" class="hidden text-center py-16 rounded-3xl border border-dashed border-stone-300 dark:border-stone-800 bg-white/60 dark:bg-stone-900/40">
+      <p class="text-lg font-medium text-stone-700 dark:text-stone-300">За обраними фільтрами кадрів не знайдено</p>
+      <button id="resetFiltersBtn" type="button" class="mt-4 rounded-xl px-5 py-2.5 text-sm font-semibold bg-emerald-700 hover:bg-emerald-600 text-white transition-colors cursor-pointer">
+        Скинути фільтри
+      </button>
+    </div>
+
+    <!-- Підпис про заміну на власні фото -->
+    <section id="about" class="mt-16 rounded-3xl p-6 sm:p-8 bg-stone-100 dark:bg-stone-900/70 border border-stone-200/80 dark:border-stone-800 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+      <div class="space-y-2 max-w-3xl">
+        <h3 class="font-serif text-xl sm:text-2xl font-bold text-stone-900 dark:text-white">
+          Легко замінити на власні знімки
+        </h3>
+        <p class="text-sm sm:text-base text-stone-600 dark:text-stone-300 leading-relaxed">
+          Усі пейзажі в цьому проєкті створені як процедурний Canvas-арт у стилі фотографічної графіки, щоб сторінка працювала миттєво та без залежності від зовнішніх мережевих посилань. За потреби кожну картку та геройський банер можна легко замінити на власні фотографії (наприклад, підставивши <code class="px-1.5 py-0.5 rounded bg-stone-200 dark:bg-stone-800 text-emerald-700 dark:text-emerald-300 text-xs">&lt;img src="..."&gt;</code> або масив <code class="px-1.5 py-0.5 rounded bg-stone-200 dark:bg-stone-800 text-emerald-700 dark:text-emerald-300 text-xs">CARPATHIAN_SCENES</code> у коді).
+        </p>
+      </div>
+      <span class="shrink-0 inline-flex items-center gap-2 rounded-2xl px-4 py-2.5 text-xs font-semibold uppercase tracking-wider bg-emerald-700/10 text-emerald-800 dark:text-emerald-300 border border-emerald-700/20">
+        Offline-ready арт
+      </span>
+    </section>
+  </main>
+
+  <!-- Футер -->
+  <footer class="border-t border-stone-200 dark:border-stone-800 py-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-stone-500 dark:text-stone-400">
+      <p>Карпати · Класно — односторінкова галерея пейзажного арту</p>
+      <a href="#top" class="hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors">На початок ↑</a>
+    </div>
+  </footer>
+
+  <!-- Модальне вікно (Лайтбокс) -->
+  <div
+    id="lightbox"
+    class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-6 bg-stone-950/90 glass-pill"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="lightboxTitle"
+  >
+    <div class="relative w-full max-w-5xl rounded-3xl overflow-hidden bg-stone-900 border border-white/15 shadow-2xl">
+      <!-- Верхня панель -->
+      <div class="flex items-center justify-between px-4 sm:px-6 py-3.5 border-b border-white/10 text-white">
+        <div class="min-w-0">
+          <h3 id="lightboxTitle" class="font-serif text-lg sm:text-xl font-bold truncate"></h3>
+          <p id="lightboxMeta" class="text-xs sm:text-sm text-stone-400 truncate"></p>
+        </div>
+        <button
+          id="closeLightbox"
+          type="button"
+          aria-label="Закрити перегляд"
+          class="ml-4 inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white/10 hover:bg-white/20 text-white transition-colors cursor-pointer"
+        >
+          ✕
+        </button>
+      </div>
+
+      <!-- Полотно лайтбоксу -->
+      <div class="relative bg-stone-950 flex items-center justify-center">
+        <canvas id="lightboxCanvas" class="w-full max-h-[68svh] object-contain block"></canvas>
+
+        <button
+          id="prevSlide"
+          type="button"
+          aria-label="Попередній кадр"
+          class="absolute left-3 sm:left-5 top-1/2 -translate-y-1/2 h-11 w-11 rounded-full bg-stone-950/70 hover:bg-stone-900 text-white border border-white/20 flex items-center justify-center text-lg transition-all cursor-pointer"
+        >
+          ‹
+        </button>
+        <button
+          id="nextSlide"
+          type="button"
+          aria-label="Наступний кадр"
+          class="absolute right-3 sm:right-5 top-1/2 -translate-y-1/2 h-11 w-11 rounded-full bg-stone-950/70 hover:bg-stone-900 text-white border border-white/20 flex items-center justify-center text-lg transition-all cursor-pointer"
+        >
+          ›
+        </button>
+      </div>
+
+      <!-- Опис кадру -->
+      <div class="px-4 sm:px-6 py-4 bg-stone-900 text-stone-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <p id="lightboxDesc" class="text-sm leading-relaxed text-stone-300"></p>
+        <span id="lightboxCounter" class="text-xs font-mono text-stone-400 shrink-0"></span>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /**
+     * Дані сцен Карпат.
+     * Кожну сцену можна легко замінити на власне фото, додавши поле `imageUrl`
+     * та рендерячи <img> замість <canvas> у картці й лайтбоксі.
+     */
+    const CARPATHIAN_SCENES = [
+      {
+        id: 'hoverla-dawn',
+        title: 'Говерла на світанку',
+        location: 'hoverla',
+        locationLabel: 'Говерла',
+        season: 'winter',
+        seasonLabel: 'Зима',
+        seed: 101,
+        palette: {
+          skyTop: '#16243b',
+          skyMid: '#4c5b7a',
+          skyBottom: '#f2b880',
+          sunColor: '#fff1d6',
+          farRidge: '#334155',
+          midRidge: '#1e293b',
+          snowTint: '#e2e8f0',
+          fog: 'rgba(248, 224, 200, 0.34)',
+          pineDark: '#0f172a',
+          pineLight: '#1e3a34',
+        },
+        description: 'Найвища точка України в перших променях сонця: морозний гребінь, прозоре повітря та шари хмар у долині.',
+      },
+      {
+        id: 'synevyr-mirror',
+        title: 'Морське око — Синевир',
+        location: 'synevyr',
+        locationLabel: 'Синевир',
+        season: 'autumn',
+        seasonLabel: 'Осінь',
+        seed: 204,
+        palette: {
+          skyTop: '#1d3557',
+          skyMid: '#457b9d',
+          skyBottom: '#a8dadc',
+          sunColor: '#fefae0',
+          farRidge: '#2b4c5e',
+          midRidge: '#1b3b36',
+          snowTint: '#94a3b8',
+          fog: 'rgba(219, 234, 254, 0.28)',
+          pineDark: '#122620',
+          pineLight: '#284b3e',
+          water: '#1e4e5f',
+          waterHighlight: '#74c69d',
+        },
+        description: 'Спокійне дзеркало високогірного озера, обрамлене густими смереками та м’яким осіннім серпанком.',
+      },
+      {
+        id: 'polonyna-borzhava',
+        title: 'Полонина Боржава',
+        location: 'polonyna',
+        locationLabel: 'Полонини',
+        season: 'summer',
+        seasonLabel: 'Літо',
+        seed: 309,
+        palette: {
+          skyTop: '#1e40af',
+          skyMid: '#38bdf8',
+          skyBottom: '#e0f2fe',
+          sunColor: '#fef9c3',
+          farRidge: '#4f6d7a',
+          midRidge: '#3f6212',
+          snowTint: '#cbd5e1',
+          fog: 'rgba(240, 249, 255, 0.26)',
+          pineDark: '#1a2e05',
+          pineLight: '#4d7c0f',
+          meadow: '#65a30d',
+        },
+        description: 'Безкраї хвилі трав’янистих хребтів, де вітер гуляє між небом і землею, а горизонт здається нескінченним.',
+      },
+      {
+        id: 'spruce-mist',
+        title: 'Туманні смерекові ліси',
+        location: 'forest',
+        locationLabel: 'Смерекові ліси',
+        season: 'spring',
+        seasonLabel: 'Весна',
+        seed: 415,
+        palette: {
+          skyTop: '#1b262c',
+          skyMid: '#3b5249',
+          skyBottom: '#a4b494',
+          sunColor: '#ecfccb',
+          farRidge: '#2f4858',
+          midRidge: '#1f362d',
+          snowTint: '#cbd5e1',
+          fog: 'rgba(226, 232, 240, 0.45)',
+          pineDark: '#0d1f1a',
+          pineLight: '#234237',
+        },
+        description: 'Вологий весняний туман повільно підіймається між ярусами смерек, наповнюючи ліс глибокою тишею.',
+      },
+      {
+        id: 'kolyba-morning',
+        title: 'Колиба та ранок у горах',
+        location: 'kolyba',
+        locationLabel: 'Колиби та ранок',
+        season: 'autumn',
+        seasonLabel: 'Осінь',
+        seed: 522,
+        palette: {
+          skyTop: '#27272a',
+          skyMid: '#7c2d12',
+          skyBottom: '#fdba74',
+          sunColor: '#ffedd5',
+          farRidge: '#44403c',
+          midRidge: '#292524',
+          snowTint: '#e7e5e4',
+          fog: 'rgba(254, 215, 170, 0.25)',
+          pineDark: '#1c1917',
+          pineLight: '#3f3f46',
+          hasKolyba: true,
+        },
+        description: 'Дерев’яна колиба з теплим світлом у вікнах, легкий димок у прохолодному повітрі та золотий схід сонця.',
+      },
+      {
+        id: 'hoverla-spring',
+        title: 'Танення снігів на Чорногорі',
+        location: 'hoverla',
+        locationLabel: 'Говерла',
+        season: 'spring',
+        seasonLabel: 'Весна',
+        seed: 633,
+        palette: {
+          skyTop: '#0f172a',
+          skyMid: '#334155',
+          skyBottom: '#bae6fd',
+          sunColor: '#fef3c7',
+          farRidge: '#475569',
+          midRidge: '#1e293b',
+          snowTint: '#f1f5f9',
+          fog: 'rgba(241, 245, 249, 0.3)',
+          pineDark: '#132a23',
+          pineLight: '#2d6a4f',
+        },
+        description: 'Контраст весняного неба та ще міцних снігових переметів на схилах Чорногірського хребта.',
+      },
+    ];
+
+    // Детермінований генератор псевдовипадкових чисел для стабільного арту
+    function mulberry32(seed) {
+      let a = seed >>> 0;
+      return function () {
+        a |= 0;
+        a = (a + 0x6d2b79f5) | 0;
+        let t = Math.imul(a ^ (a >>> 15), 1 | a);
+        t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+        return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+      };
+    }
+
+    // Генерація плавного рельєфу хребта
+    function generateRidge(pointsCount, baseHeight, amplitude, rand) {
+      const pts = [];
+      let current = baseHeight;
+      for (let i = 0; i <= pointsCount; i++) {
+        const t = i / pointsCount;
+        const peakBoost = Math.exp(-Math.pow((t - 0.48) * 3.1, 2)) * amplitude * 0.65;
+        current += (rand() - 0.5) * amplitude * 0.35;
+        current = current * 0.88 + baseHeight * 0.12;
+        pts.push({ x: t, y: current - peakBoost });
+      }
+      return pts;
+    }
+
+    // Малювання силуету смерекового лісу
+    function drawPineLine(ctx, w, h, baseY, density, rand, color, scale = 1) {
+      ctx.fillStyle = color;
+      const step = Math.max(6, w / density);
+      for (let x = -step; x <= w + step; x += step) {
+        const jitterX = (rand() - 0.5) * step * 0.5;
+        const treeH = (18 + rand() * 36) * scale;
+        const treeW = (8 + rand() * 11) * scale;
+        const y = baseY + (rand() - 0.5) * 8;
+
+        ctx.beginPath();
+        ctx.moveTo(x + jitterX, y - treeH);
+        ctx.lineTo(x + jitterX + treeW * 0.55, y - treeH * 0.35);
+        ctx.lineTo(x + jitterX + treeW * 0.25, y - treeH * 0.35);
+        ctx.lineTo(x + jitterX + treeW * 0.72, y);
+        ctx.lineTo(x + jitterX - treeW * 0.72, y);
+        ctx.lineTo(x + jitterX - treeW * 0.25, y - treeH * 0.35);
+        ctx.lineTo(x + jitterX - treeW * 0.55, y - treeH * 0.35);
+        ctx.closePath();
+        ctx.fill();
+      }
+    }
+
+    // Головна функція рендерингу карпатського пейзажу на Canvas
+    function renderCarpathianScene(canvas, scene, highDetail = false) {
+      if (!canvas) return;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const rect = canvas.getBoundingClientRect();
+      const width = Math.max(1, Math.round(rect.width || (highDetail ? 1200 : 640)));
+      const height = Math.max(1, Math.round(rect.height || (highDetail ? 680 : 400)));
+
+      canvas.width = width * dpr;
+      canvas.height = height * dpr;
+
+      const ctx = canvas.getContext('2d');
+      ctx.save();
+      ctx.scale(dpr, dpr);
+
+      const rand = mulberry32(scene.seed);
+      const p = scene.palette;
+
+      // 1. Небо
+      const skyGrad = ctx.createLinearGradient(0, 0, 0, height * 0.78);
+      skyGrad.addColorStop(0, p.skyTop);
+      skyGrad.addColorStop(0.52, p.skyMid);
+      skyGrad.addColorStop(1, p.skyBottom);
+      ctx.fillStyle = skyGrad;
+      ctx.fillRect(0, 0, width, height);
+
+      // 2. Сонце / сяйво
+      const sunX = width * (0.35 + rand() * 0.32);
+      const sunY = height * (0.28 + rand() * 0.14);
+      const sunGlow = ctx.createRadialGradient(sunX, sunY, 4, sunX, sunY, Math.max(width, height) * 0.34);
+      sunGlow.addColorStop(0, p.sunColor);
+      sunGlow.addColorStop(0.18, 'rgba(255, 237, 213, 0.45)');
+      sunGlow.addColorStop(1, 'rgba(255, 237, 213, 0)');
+      ctx.fillStyle = sunGlow;
+      ctx.fillRect(0, 0, width, height);
+
+      // 3. Дальній хребет
+      const farRidge = generateRidge(40, height * 0.52, height * 0.18, rand);
+      ctx.beginPath();
+      ctx.moveTo(0, height);
+      farRidge.forEach((pt) => ctx.lineTo(pt.x * width, pt.y));
+      ctx.lineTo(width, height);
+      ctx.closePath();
+      ctx.fillStyle = p.farRidge;
+      ctx.fill();
+
+      // Снігові плями на дальньому хребті для зимових/весняних сцен
+      if (scene.season === 'winter' || scene.location === 'hoverla') {
+        ctx.save();
+        ctx.clip();
+        ctx.fillStyle = p.snowTint;
+        ctx.globalAlpha = scene.season === 'winter' ? 0.55 : 0.25;
+        ctx.fillRect(0, 0, width, height * 0.58);
+        ctx.restore();
+      }
+
+      // 4. Туманна смуга між хребтами
+      const fogGrad = ctx.createLinearGradient(0, height * 0.46, 0, height * 0.72);
+      fogGrad.addColorStop(0, 'rgba(255,255,255,0)');
+      fogGrad.addColorStop(0.5, p.fog);
+      fogGrad.addColorStop(1, 'rgba(255,255,255,0)');
+      ctx.fillStyle = fogGrad;
+      ctx.fillRect(0, height * 0.44, width, height * 0.32);
+
+      // 5. Середній хребет
+      const midRidge = generateRidge(36, height * 0.64, height * 0.14, rand);
+      ctx.beginPath();
+      ctx.moveTo(0, height);
+      midRidge.forEach((pt) => ctx.lineTo(pt.x * width, pt.y));
+      ctx.lineTo(width, height);
+      ctx.closePath();
+      ctx.fillStyle = p.midRidge;
+      ctx.fill();
+
+      // 6. Спеціальні елементи локацій
+      if (p.water) {
+        // Озеро Синевир
+        const lakeY = height * 0.68;
+        const lakeGrad = ctx.createLinearGradient(0, lakeY, 0, height);
+        lakeGrad.addColorStop(0, p.water);
+        lakeGrad.addColorStop(1, '#0c232d');
+        ctx.fillStyle = lakeGrad;
+        ctx.fillRect(0, lakeY, width, height - lakeY);
+
+        // Відблиски на воді
+        ctx.strokeStyle = 'rgba(255,255,255,0.16)';
+        ctx.lineWidth = 1.5;
+        for (let i = 0; i < (highDetail ? 26 : 14); i++) {
+          const ry = lakeY + 8 + rand() * (height - lakeY - 14);
+          const rx = rand() * width;
+          const rw = 24 + rand() * 90;
+          ctx.beginPath();
+          ctx.moveTo(rx, ry);
+          ctx.lineTo(rx + rw, ry);
+          ctx.stroke();
+        }
+      } else {
+        // Полонина або схил
+        const groundY = height * 0.72;
+        const groundGrad = ctx.createLinearGradient(0, groundY, 0, height);
+        groundGrad.addColorStop(0, p.meadow || p.pineLight);
+        groundGrad.addColorStop(1, p.pineDark);
+        ctx.fillStyle = groundGrad;
+        ctx.fillRect(0, groundY, width, height - groundY);
+      }
+
+      // 7. Смерекові ліси
+      const treeDensity = highDetail ? 95 : 52;
+      drawPineLine(ctx, width, height, height * 0.73, treeDensity * 0.7, rand, p.pineLight, 0.85);
+      drawPineLine(ctx, width, height, height * 0.85, treeDensity, rand, p.pineDark, 1.35);
+
+      // 8. Колиба з теплим вікном для сцени ранку
+      if (p.hasKolyba) {
+        const kx = width * 0.63;
+        const ky = height * 0.79;
+        const kw = Math.max(46, width * 0.11);
+        const kh = kw * 0.55;
+
+        // Дим з комина
+        ctx.fillStyle = 'rgba(255, 247, 237, 0.16)';
+        for (let i = 1; i <= 5; i++) {
+          ctx.beginPath();
+          ctx.arc(kx + kw * 0.72 + i * 5, ky - kh - i * 11, 5 + i * 3.2, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        // Стіни
+        ctx.fillStyle = '#3f2314';
+        ctx.fillRect(kx, ky - kh * 0.55, kw, kh * 0.55);
+
+        // Дах
+        ctx.fillStyle = '#1c1917';
+        ctx.beginPath();
+        ctx.moveTo(kx - kw * 0.12, ky - kh * 0.52);
+        ctx.lineTo(kx + kw * 0.5, ky - kh * 1.15);
+        ctx.lineTo(kx + kw * 1.12, ky - kh * 0.52);
+        ctx.closePath();
+        ctx.fill();
+
+        // Тепле світло вікон
+        const winGlow = ctx.createRadialGradient(kx + kw * 0.35, ky - kh * 0.28, 1, kx + kw * 0.35, ky - kh * 0.28, kw * 0.45);
+        winGlow.addColorStop(0, '#fde047');
+        winGlow.addColorStop(0.45, 'rgba(251, 146, 60, 0.55)');
+        winGlow.addColorStop(1, 'rgba(251, 146, 60, 0)');
+        ctx.fillStyle = winGlow;
+        ctx.fillRect(kx - kw * 0.3, ky - kh * 0.8, kw * 1.5, kh);
+
+        ctx.fillStyle = '#fef08a';
+        ctx.fillRect(kx + kw * 0.24, ky - kh * 0.38, kw * 0.18, kh * 0.2);
+      }
+
+      // 9. Легка зернистість у стилі фотографічної плівки
+      const grainCount = highDetail ? 1400 : 500;
+      ctx.fillStyle = 'rgba(255,255,255,0.035)';
+      for (let i = 0; i < grainCount; i++) {
+        ctx.fillRect(rand() * width, rand() * height, 1.4, 1.4);
+      }
+
+      ctx.restore();
+    }
+
+    // Стан застосунку
+    const state = {
+      location: 'all',
+      season: 'all',
+      lightboxIndex: 0,
+      filteredScenes: [...CARPATHIAN_SCENES],
+    };
+
+    // Тема (світла / темна)
+    const htmlEl = document.documentElement;
+    const themeToggle = document.getElementById('themeToggle');
+    const themeIcon = document.getElementById('themeIcon');
+    const themeLabel = document.getElementById('themeLabel');
+
+    function applyTheme(theme) {
+      const isDark = theme === 'dark';
+      htmlEl.classList.toggle('dark', isDark);
+      themeIcon.textContent = isDark ? '☀️' : '🌙';
+      themeLabel.textContent = isDark ? 'Світла' : 'Темна';
+      try {
+        localStorage.setItem('carpathians-theme', theme);
+      } catch (_) {}
+    }
+
+    const savedTheme = (() => {
+      try {
+        return localStorage.getItem('carpathians-theme');
+      } catch (_) {
+        return null;
+      }
+    })();
+
+    const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+    applyTheme(savedTheme || (prefersDark ? 'dark' : 'light'));
+
+    themeToggle.addEventListener('click', () => {
+      const next = htmlEl.classList.contains('dark') ? 'light' : 'dark';
+      applyTheme(next);
+    });
+
+    // Рендер галереї
+    const galleryGrid = document.getElementById('galleryGrid');
+    const emptyState = document.getElementById('emptyState');
+    const visibleCount = document.getElementById('visibleCount');
+
+    function getFilteredScenes() {
+      return CARPATHIAN_SCENES.filter((scene) => {
+        const locOk = state.location === 'all' || scene.location === state.location;
+        const seasonOk = state.season === 'all' || scene.season === state.season;
+        return locOk && seasonOk;
+      });
+    }
+
+    function renderGallery() {
+      state.filteredScenes = getFilteredScenes();
+      visibleCount.textContent = String(state.filteredScenes.length);
+
+      galleryGrid.innerHTML = '';
+
+      if (state.filteredScenes.length === 0) {
+        emptyState.classList.remove('hidden');
+        return;
+      }
+      emptyState.classList.add('hidden');
+
+      state.filteredScenes.forEach((scene, idx) => {
+        const card = document.createElement('article');
+        card.className = 'group relative rounded-3xl overflow-hidden bg-white dark:bg-stone-900 border border-stone-200/80 dark:border-stone-800 shadow-sm hover:shadow-2xl transition-all duration-300 flex flex-col animate-fade-up';
+        card.style.animationDelay = `${idx * 65}ms`;
+
+        const canvasWrap = document.createElement('button');
+        canvasWrap.type = 'button';
+        canvasWrap.className = 'relative aspect-[16/11] w-full overflow-hidden text-left cursor-pointer focus:outline-none focus:ring-2 focus:ring-emerald-500';
+        canvasWrap.setAttribute('aria-label', `Відкрити кадр: ${scene.title}`);
+
+        const canvas = document.createElement('canvas');
+        canvas.className = 'w-full h-full object-cover transition-transform duration-500 group-hover:scale-105 block';
+        canvasWrap.appendChild(canvas);
+
+        const badge = document.createElement('span');
+        badge.className = 'absolute top-3.5 left-3.5 rounded-full px-3 py-1 text-xs font-medium bg-stone-950/65 text-white border border-white/15 glass-pill';
+        badge.textContent = `${scene.locationLabel} · ${scene.seasonLabel}`;
+        canvasWrap.appendChild(badge);
+
+        const zoomHint = document.createElement('span');
+        zoomHint.className = 'absolute bottom-3.5 right-3.5 rounded-xl px-3 py-1.5 text-xs font-medium bg-stone-950/70 text-white opacity-0 group-hover:opacity-100 transition-opacity glass-pill';
+        zoomHint.textContent = 'Переглянути ↗';
+        canvasWrap.appendChild(zoomHint);
+
+        canvasWrap.addEventListener('click', () => openLightbox(idx));
+
+        const body = document.createElement('div');
+        body.className = 'p-5 flex-1 flex flex-col justify-between';
+        body.innerHTML = `
+          <div>
+            <h3 class="font-serif text-xl font-bold text-stone-900 dark:text-white group-hover:text-emerald-700 dark:group-hover:text-emerald-400 transition-colors">
+              ${scene.title}
+            </h3>
+            <p class="mt-2 text-sm text-stone-600 dark:text-stone-400 leading-relaxed">
+              ${scene.description}
+            </p>
+          </div>
+        `;
+
+        card.appendChild(canvasWrap);
+        card.appendChild(body);
+        galleryGrid.appendChild(card);
+
+        requestAnimationFrame(() => renderCarpathianScene(canvas, scene, false));
+      });
+    }
+
+    // Фільтри локацій
+    document.querySelectorAll('.filter-loc').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.location = btn.dataset.location;
+        document.querySelectorAll('.filter-loc').forEach((b) => {
+          const active = b === btn;
+          b.className = active
+            ? 'filter-loc active shrink-0 rounded-xl px-4 py-2 text-sm font-medium bg-emerald-700 text-white shadow-sm transition-all cursor-pointer'
+            : 'filter-loc shrink-0 rounded-xl px-4 py-2 text-sm font-medium bg-stone-200/80 dark:bg-stone-800/90 text-stone-700 dark:text-stone-200 hover:bg-stone-300 dark:hover:bg-stone-700 transition-all cursor-pointer';
+        });
+        renderGallery();
+      });
+    });
+
+    // Фільтри сезонів
+    document.querySelectorAll('.filter-season').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.season = btn.dataset.season;
+        document.querySelectorAll('.filter-season').forEach((b) => {
+          const active = b === btn;
+          b.className = active
+            ? 'filter-season active shrink-0 rounded-lg px-3 py-1.5 text-xs font-semibold bg-stone-900 text-white dark:bg-stone-100 dark:text-stone-950 transition-all cursor-pointer'
+            : 'filter-season shrink-0 rounded-lg px-3 py-1.5 text-xs font-medium bg-stone-200/70 dark:bg-stone-900 text-stone-700 dark:text-stone-300 hover:bg-stone-300/70 dark:hover:bg-stone-800 transition-all cursor-pointer';
+        });
+        renderGallery();
+      });
+    });
+
+    document.getElementById('resetFiltersBtn').addEventListener('click', () => {
+      state.location = 'all';
+      state.season = 'all';
+      document.querySelector('.filter-loc[data-location="all"]').click();
+      document.querySelector('.filter-season[data-season="all"]').click();
+    });
+
+    // Лайтбокс
+    const lightbox = document.getElementById('lightbox');
+    const lightboxCanvas = document.getElementById('lightboxCanvas');
+    const lightboxTitle = document.getElementById('lightboxTitle');
+    const lightboxMeta = document.getElementById('lightboxMeta');
+    const lightboxDesc = document.getElementById('lightboxDesc');
+    const lightboxCounter = document.getElementById('lightboxCounter');
+
+    function openLightbox(index) {
+      if (!state.filteredScenes.length) return;
+      state.lightboxIndex = (index + state.filteredScenes.length) % state.filteredScenes.length;
+      const scene = state.filteredScenes[state.lightboxIndex];
+
+      lightboxTitle.textContent = scene.title;
+      lightboxMeta.textContent = `${scene.locationLabel} · ${scene.seasonLabel}`;
+      lightboxDesc.textContent = scene.description;
+      lightboxCounter.textContent = `${state.lightboxIndex + 1} / ${state.filteredScenes.length}`;
+
+      lightbox.classList.remove('hidden');
+      lightbox.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+
+      requestAnimationFrame(() => renderCarpathianScene(lightboxCanvas, scene, true));
+    }
+
+    function closeLightbox() {
+      lightbox.classList.add('hidden');
+      lightbox.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    document.getElementById('closeLightbox').addEventListener('click', closeLightbox);
+    document.getElementById('prevSlide').addEventListener('click', () => openLightbox(state.lightboxIndex - 1));
+    document.getElementById('nextSlide').addEventListener('click', () => openLightbox(state.lightboxIndex + 1));
+
+    lightbox.addEventListener('click', (e) => {
+      if (e.target === lightbox) closeLightbox();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (lightbox.classList.contains('hidden')) return;
+      if (e.key === 'Escape') closeLightbox();
+      if (e.key === 'ArrowLeft') openLightbox(state.lightboxIndex - 1);
+      if (e.key === 'ArrowRight') openLightbox(state.lightboxIndex + 1);
+    });
+
+    // Випадковий кадр з героя
+    document.getElementById('openRandomBtn').addEventListener('click', () => {
+      state.filteredScenes = [...CARPATHIAN_SCENES];
+      const randomIdx = Math.floor(Math.random() * CARPATHIAN_SCENES.length);
+      openLightbox(randomIdx);
+    });
+
+    // Рендер героя та перемалювання при зміні розміру вікна
+    const heroCanvas = document.getElementById('heroCanvas');
+    function redrawAll() {
+      renderCarpathianScene(heroCanvas, CARPATHIAN_SCENES[0], true);
+      const cards = galleryGrid.querySelectorAll('canvas');
+      cards.forEach((c, i) => {
+        if (state.filteredScenes[i]) {
+          renderCarpathianScene(c, state.filteredScenes[i], false);
+        }
+      });
+      if (!lightbox.classList.contains('hidden') && state.filteredScenes[state.lightboxIndex]) {
+        renderCarpathianScene(lightboxCanvas, state.filteredScenes[state.lightboxIndex], true);
+      }
+    }
+
+    window.addEventListener('resize', () => {
+      window.clearTimeout(window.__resizeTimer);
+      window.__resizeTimer = window.setTimeout(redrawAll, 140);
+    });
+
+    window.addEventListener('load', () => {
+      renderCarpathianScene(heroCanvas, CARPATHIAN_SCENES[0], true);
+      renderGallery();
+    });
+  </script>
+</body>
+</html>
